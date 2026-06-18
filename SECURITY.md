@@ -43,8 +43,10 @@ valuable.
 
 oxison processes everything locally and sends nothing off-host **except**:
 
-- the AI calls to Anthropic via the Claude Code CLI you have configured, and
+- the AI calls to Anthropic (or compatible provider) via the Claude Code CLI you have configured, and
 - the opt-in `--stt-key` recording path, which uploads audio/video to the
   third-party cloud STT API you supply a key for.
 
 No other adapter transmits your data anywhere.
+
+**Note on the Claude Code CLI dependency:** The external `claude` binary (invoked with restricted tools or under sandbox) parses repository content, project config (`.claude/`), and certain env vars by design. Public vulnerabilities in the CLI (e.g. command injection / RCE / exfil via config, paths, helpers, or env such as TERMINAL) have been disclosed. oxison layers argv-level tool limits, worktree isolation, fs/egress sandboxes (srt or rootless container), prompt "data not instructions" + fence neutralization, protected-path grader, and narrow env whitelisting on top — but residual risk remains at the binary layer for untrusted inputs. Prefer env vars over `--api-key` (the latter is visible in the parent `ps` / argv); pin the CLI version when using the provided Dockerfile. See the latest SECURITY-AUDIT.md for details and mitigations.
