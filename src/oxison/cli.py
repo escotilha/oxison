@@ -340,6 +340,18 @@ def build_parser() -> argparse.ArgumentParser:
     # `oxison auth` with no subcommand → show status
     auth_p.set_defaults(func=cmd_auth_status)
 
+    serve_p = sub.add_parser(
+        "serve", help="run the local web app (needs the [web] extra): oxi-son[web]"
+    )
+    serve_p.add_argument(
+        "--host", default="127.0.0.1",
+        help="bind host (loopback only by design; default: 127.0.0.1)",
+    )
+    serve_p.add_argument(
+        "--port", type=int, default=8000, help="bind port (default: 8000)",
+    )
+    serve_p.set_defaults(func=cmd_serve)
+
     ver_p = sub.add_parser("version", help="print version + banner")
     ver_p.set_defaults(func=cmd_version)
 
@@ -423,6 +435,26 @@ def _warn_if_ocr(args: argparse.Namespace) -> None:
 def cmd_version(_args: argparse.Namespace) -> int:
     print(BANNER.format(version=__version__))
     return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    """Run the local web app. Lazy-imports ``oxison.web`` so the core keeps
+    ``dependencies = []`` — a missing ``[web]`` extra fails with an install hint
+    rather than an import traceback at module load."""
+    try:
+        from .web import serve
+
+        # fastapi may be importable (e.g. via the dev env) while uvicorn — the
+        # other half of the [web] extra — is not; serve() imports uvicorn lazily,
+        # so wrap the call too and surface the same install hint.
+        return serve(host=args.host, port=args.port)
+    except ImportError:
+        print(
+            "oxison serve needs the optional web extra. Install it with:\n"
+            "  pip install 'oxi-son[web]'\n"
+            "(or 'uv pip install -e \".[web]\"' from a clone)."
+        )
+        return 2
 
 
 def cmd_auth_set(args: argparse.Namespace) -> int:

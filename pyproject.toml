@@ -24,8 +24,18 @@ pretty = ["rich>=13"]
 pdf = ["pypdf>=6.13.3"]
 pptx = ["python-pptx>=1.0.2"]
 docx = ["python-docx>=1.2"]
-dev = ["ruff>=0.6", "mypy>=1.10", "pytest>=8", "pytest-asyncio>=0.23"]
+# dev pulls in the web extra's typed deps (fastapi is fully typed) + httpx for
+# the TestClient, so the web layer is ruff/mypy/pytest-checked like the rest of
+# the repo. uvicorn (lazy-imported in serve()) is the only untyped piece — see
+# the mypy override below.
+dev = [
+    "ruff>=0.6", "mypy>=1.10", "pytest>=8", "pytest-asyncio>=0.23",
+    "fastapi>=0.110", "httpx>=0.27",
+]
 sources = ["pypdf>=6.13.3", "python-pptx>=1.0.2", "python-docx>=1.2"]
+# The optional local web app (`oxison serve`). Kept OUT of the core so a plain
+# `import oxison` stays dependency-free; cmd_serve lazy-imports oxison.web.
+web = ["fastapi>=0.110", "uvicorn>=0.29"]
 # Note: the roadmap branch works on any roadmap via claude -p. If a
 # private `oxi_core` roadmap-parser package happens to be importable,
 # oxison opportunistically uses it for extra structure — but it is NOT a
@@ -39,6 +49,12 @@ Homepage = "https://github.com/escotilha/oxison"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+# Ship the pre-built Vite/React bundle as package data so `pip install
+# oxi-son[web]` works with NO Node toolchain. The bundle is committed under
+# src/oxison/web/static/ (built by `pnpm --dir frontend build`).
+[tool.setuptools.package-data]
+"oxison.web" = ["static/**/*"]
 
 [tool.ruff]
 line-length = 100
@@ -69,7 +85,7 @@ files = ["src"]
 # `ignore_missing_imports` is exempt from `warn_unused_ignores`, so this stays
 # clean whether or not the extras happen to be installed.
 [[tool.mypy.overrides]]
-module = ["pypdf", "pptx", "docx", "docx.*", "pptx.*"]
+module = ["pypdf", "pptx", "docx", "docx.*", "pptx.*", "uvicorn"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
