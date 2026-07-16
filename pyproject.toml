@@ -20,11 +20,11 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-pretty = ["rich>=13"]
+pretty = ["rich>=13,<16"]
 pdf = ["pypdf>=6.13.3"]
 pptx = ["python-pptx>=1.0.2"]
 docx = ["python-docx>=1.2"]
-dev = ["ruff>=0.6", "mypy>=1.10", "pytest>=8", "pytest-asyncio>=0.23"]
+dev = ["ruff>=0.6", "mypy>=2.3,<3", "pytest>=9,<10", "pytest-asyncio>=1,<2"]
 sources = ["pypdf>=6.13.3", "python-pptx>=1.0.2", "python-docx>=1.2"]
 # Note: the roadmap branch works on any roadmap via claude -p. If a
 # private `oxi_core` roadmap-parser package happens to be importable,
