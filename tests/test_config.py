@@ -56,7 +56,7 @@ def test_provider_kimi_sets_bare_overlay_and_default_model(tmp_path: Path) -> No
     assert cfg.auth_mode == "bare"
     # provider auth flows through the overlay, NOT the Anthropic key field
     assert cfg.api_key is None
-    assert cfg.model == "kimi-k2.7-code"  # provider default
+    assert cfg.model == "kimi-k3"  # provider default
     overlay = dict(cfg.provider_env)
     assert overlay["ANTHROPIC_BASE_URL"] == "https://api.moonshot.ai/anthropic"
     assert overlay["ANTHROPIC_AUTH_TOKEN"] == "moon-key"

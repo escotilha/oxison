@@ -391,7 +391,7 @@ Two are built in via `--provider`:
 
 ```bash
 export KIMI_API_KEY=...        # or MOONSHOT_API_KEY
-oxison run /path/to/repo --provider kimi      # Kimi K2 (default model: kimi-k2.7-code)
+oxison run /path/to/repo --provider kimi      # Kimi (default model: kimi-k3)
 
 export XAI_API_KEY=...          # or GROK_API_KEY
 oxison run /path/to/repo --provider grok      # Grok (default model: grok-4.3)
