@@ -50,17 +50,19 @@ class Provider:
     sandbox_domains: tuple[str, ...] = ()
 
 
-#: Kimi K2 (Moonshot). Native Anthropic-compatible endpoint; the docs use
+#: Kimi (Moonshot). Native Anthropic-compatible endpoint; the docs use
 #: ``ANTHROPIC_AUTH_TOKEN`` and set the two knobs below. ``platform.moonshot.ai``
-#: now 301s to ``platform.kimi.ai`` — same provider.
+#: now 301s to ``platform.kimi.ai`` — same provider. Default is kimi-k3
+#: (flagship since 2026-07-16: 1M context, always-reasons); the compact window
+#: matches its 1M window (K2.x was 256K).
 KIMI = Provider(
     name="kimi",
     base_url="https://api.moonshot.ai/anthropic",
     token_envs=("KIMI_API_KEY", "MOONSHOT_API_KEY"),
-    default_model="kimi-k2.7-code",
+    default_model="kimi-k3",
     extra_env=(
         ("ENABLE_TOOL_SEARCH", "false"),
-        ("CLAUDE_CODE_AUTO_COMPACT_WINDOW", "262144"),
+        ("CLAUDE_CODE_AUTO_COMPACT_WINDOW", "1000000"),
     ),
     sandbox_domains=("api.moonshot.ai",),
 )

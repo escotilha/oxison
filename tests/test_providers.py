@@ -24,12 +24,12 @@ def test_registry_has_kimi_and_grok() -> None:
 
 def test_kimi_registry_values() -> None:
     assert KIMI.base_url == "https://api.moonshot.ai/anthropic"
-    assert KIMI.default_model == "kimi-k2.7-code"
+    assert KIMI.default_model == "kimi-k3"
     assert "api.moonshot.ai" in KIMI.sandbox_domains
     assert KIMI.token_envs[0] == "KIMI_API_KEY"
     knobs = dict(KIMI.extra_env)
     assert knobs["ENABLE_TOOL_SEARCH"] == "false"
-    assert knobs["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] == "262144"
+    assert knobs["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] == "1000000"
 
 
 def test_grok_registry_values() -> None:
@@ -83,7 +83,7 @@ def test_provider_child_env_kimi_has_overlay_and_knobs() -> None:
     assert env["ANTHROPIC_BASE_URL"] == "https://api.moonshot.ai/anthropic"
     assert env["ANTHROPIC_AUTH_TOKEN"] == "tok123"
     assert env["ENABLE_TOOL_SEARCH"] == "false"
-    assert env["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] == "262144"
+    assert env["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] == "1000000"
     # provider auth is via ANTHROPIC_AUTH_TOKEN, never the Anthropic key
     assert "ANTHROPIC_API_KEY" not in env
 

@@ -135,7 +135,7 @@ oxison drives `claude -p`, which speaks the Anthropic Messages API, so any model
 
 | Provider | Endpoint | Key (precedence: `--api-key` > envs) | Default model |
 |---|---|---|---|
-| `kimi` | `https://api.moonshot.ai/anthropic` | `KIMI_API_KEY`, `MOONSHOT_API_KEY` | `kimi-k2.7-code` |
+| `kimi` | `https://api.moonshot.ai/anthropic` | `KIMI_API_KEY`, `MOONSHOT_API_KEY` | `kimi-k3` |
 | `grok` | `https://api.x.ai` | `XAI_API_KEY`, `GROK_API_KEY` | `grok-4.3` (also `grok-build-0.1`) |
 
 ```bash

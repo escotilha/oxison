@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+- **Kimi provider default → `kimi-k3`.** Moonshot's flagship since 2026-07-16
+  (1M context, native vision, always-reasons). `CLAUDE_CODE_AUTO_COMPACT_WINDOW`
+  raised 262144 → 1000000 to match the 1M window. `kimi-k2.7-code` remains
+  available via `--model`; note `kimi-k2-turbo-preview` was removed from the API.
+
 ### Added
 - **AI critic — `oxison build --critic`.** An opt-in quality gate: after the
   deterministic `grade_diff` passes, a read-only `claude -p` reviews each worker's
